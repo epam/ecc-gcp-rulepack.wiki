@@ -1,5 +1,5 @@
 #### Custodian info
-* [Home](https://github.com/Vit-ts/git-demo2/wiki)
+* [Home](https://github.com/epam/ecc-gcp-rulepack/wiki)
 * [List of Rules by cloud](https://github.com/epam/ecc-gcp-rulepack/wiki/List-of-Rules-by-GCP)
 
 #### Contributing
