@@ -1,9 +1,7 @@
-# List of Rules by cloud 
-
 Up to date on 15-Jun-2023
 
 | Name | Description |
-| ----------- | ----------- |
+| --- | --- |
 | ecc-gcp-006-serviceaccount_key_rotation_90_days | User-managed/external keys for service accounts are not rotated every 90 days |
 | ecc-gcp-008-encryption_keys_rotation_90_days | KMS encryption keys are not rotated within a period of 90 days |
 | ecc-gcp-009-separation_of_duties_kms_roles | Separation of duties is not enforced while assigning KMS related roles to users |

@@ -1,4 +1,3 @@
-# How to use GCP
 
 This page describes how to install and use **Cloud Custodian** for **GCP**.  
 
@@ -12,23 +11,23 @@ Preparation for Cloud Custodian installation and use will differ depending on th
 ---
 
 ## Table of Contents
-1. [Pre-requisites](#Pre-requisites)<br/>
-  1.1. [Steps to be done to run Cloud Custodian from Google Cloud Shell](#Steps-to-be-done-to-run-Cloud-Custodian-from-Google-Cloud-Shell)<br/>
-  1.2. [Steps to be done to run Cloud Custodian locally](#Steps-to-be-done-to-run-Cloud-Custodian-locally)<br/>
-    1.2.1. [Install Python 3](#Install-Python-3)<br/>
-    1.2.2. [Create a service account and generate a service account key](#Create-a-service-account-and-generate-a-service-account-key)<br/>
-    1.2.3. [Export Project ID](#Export-Project-ID)<br/>
-2. [Install Cloud Custodian](#Install-Cloud-Custodian)<br/>
-3. [Scan a project](#Scan-a-project)<br/>
-  3.1. [Explore Cloud Custodian](#Explore-Cloud-Custodian)<br/>
-  3.2. [Run a policy](#Run-a-policy)<br/>
-4. [Useful links](#Useful-links)<br/>
+1. [Pre-requisites](#Pre-requisites)  
+  1.1. [Steps to be done to run Cloud Custodian from Google Cloud Shell](#Steps-to-be-done-to-run-Cloud-Custodian-from-Google-Cloud-Shell)  
+  1.2. [Steps to be done to run Cloud Custodian locally](#Steps-to-be-done-to-run-Cloud-Custodian-locally)  
+    1.2.1. [Install Python 3](#Install-Python-3)  
+    1.2.2. [Create a service account and generate a service account key](#Create-a-service-account-and-generate-a-service-account-key)  
+    1.2.3. [Export Project ID](#Export-Project-ID)  
+2. [Install Cloud Custodian](#Install-Cloud-Custodian)  
+3. [Scan a project](#Scan-a-project)  
+  3.1. [Explore Cloud Custodian](#Explore-Cloud-Custodian)  
+  3.2. [Run a policy](#Run-a-policy)  
+4. [Useful links](#Useful-links)  
 
 ---
 
 ## Pre-requisites
 
-> :information_source: **Note** <br/>
+> :information_source: **Note**: 
 >    You need to have the following permissions for the project:
 >
 >    - Project Viewer permission 
@@ -170,9 +169,6 @@ Preparation for Cloud Custodian installation and use will differ depending on th
 
 ### Steps to be done to run Cloud Custodian from Google Cloud Shell
 
-<details>
-  <summary>Click here to view the instruction</summary>
-    
   Go to the Google Cloud Platform console.
   On the top right toolbar, click the Open Cloud Shell icon.
   Click Continue.
@@ -181,79 +177,63 @@ Preparation for Cloud Custodian installation and use will differ depending on th
   ```bash
     gcloud config set project [PROJECT_ID]
   ```
-</details>
-
 
 ### Steps to be done to run Cloud Custodian locally
 
 #### Install Python 3 
 
-<details>
-  <summary>Click here to view the instruction</summary>
+Cloud Custodian supports Python 3.8 and higher. The recommended version is Python 3.8.
+On Ubuntu
+To install Python 3.8, run the following command:
 
-  Cloud Custodian supports Python 3.8 and higher. The recommended version is Python 3.8.
-  On Ubuntu
-  To install Python 3.8, run the following command:
-
-  ```bash
-    sudo apt update
-    sudo apt-get install python3.8
-  ```
-  Then, install pip and venv: 
-  ```bash
-    sudo apt-get install python3-pip
-    sudo apt-get install python3.8-venv
-  ```
-  On MacOS with Homebrew:
-  To install Python 3, run the following command:
-  ```bash
-    /usr/bin/ruby -e "$(curl -fsSL http://raw.githubusercontent.com/Homebrew/install/master/install)"
-    brew install python3
-    brew install git
-  ```
-  Installing python3 will get you the latest version of Python 3 supported by Homebrew, currently     Python 3.9.
-</details>
+```bash
+  sudo apt update
+  sudo apt-get install python3.8
+```
+Then, install pip and venv: 
+```bash
+  sudo apt-get install python3-pip
+  sudo apt-get install python3.8-venv
+```
+On MacOS with Homebrew:
+To install Python 3, run the following command:
+```bash
+  /usr/bin/ruby -e "$(curl -fsSL http://raw.githubusercontent.com/Homebrew/install/master/install)"
+  brew install python3
+  brew install git
+```
+Installing python3 will get you the latest version of Python 3 supported by Homebrew, currently     Python 3.9.
 
 #### Create a service account and generate a service account key 
 
-<details>
-  <summary>Click here to view the instruction</summary>
+Prior to installing Cloud Custodian, you need to perform the following steps: 
 
-  Prior to installing Cloud Custodian, you need to perform the following steps: 
-
-  | Steps | Instruction |
-  | ----------- | ----------- |
-  | 1. Create a service account | https://cloud.google.com/iam/docs/creating-managing-service-accounts| 
-  | 2. Generate a service account key | https://cloud.google.com/iam/docs/creating-managing-service-account-keys |
-</details>
+| Steps | Instruction |
+| ----------- | ----------- |
+| 1. Create a service account | https://cloud.google.com/iam/docs/creating-managing-service-accounts| 
+| 2. Generate a service account key | https://cloud.google.com/iam/docs/creating-managing-service-account-keys |
 
 #### Export Project ID 
 
-<details>
-  <summary>Click here to view the instruction</summary>
-    
-  Before installing Custodian, you need to export the project ID:
+Before installing Custodian, you need to export the project ID:
   
-  1\. Go to the GCP home page.
+1\. Go to the GCP home page.
+2\. In the Select a project tab, from the drop-down list, choose the project ID. 
+3\. To export the project ID, execute the following command:
 
-  2\. In the Select a project tab, from the drop-down list, choose the project ID. 
+```bash
+export CLOUDSDK_CORE_PROJECT="ID_PROJECT"
+```
 
-  3\. To export the project ID, execute the following command:
+4\. To send your credentials, invoke the following command:
 
-  ```bash
-  export CLOUDSDK_CORE_PROJECT="ID_PROJECT"
-  ```
-
-  4\. To send your credentials, invoke the following command:
-
-  ```bash
-  export GOOGLE_APPLICATION_CREDENTIALS="FULL PATH KEY.JSON"
-  ```
-  For example:
-  ```bash
-  export GOOGLE_APPLICATION_CREDENTIALS=~/test-264534.json
-  ```
-</details>
+```bash
+export GOOGLE_APPLICATION_CREDENTIALS="FULL PATH KEY.JSON"
+```
+For example:
+```bash
+export GOOGLE_APPLICATION_CREDENTIALS=~/test-264534.json
+```
 
 ## Install Cloud Custodian
 
@@ -285,9 +265,8 @@ pip3 install -e ./cloud-custodian/
 pip3 install -e ./cloud-custodian/tools/c7n_gcp
 ```
 
-> :information_source: **Note** <br/>
+> :information_source: **Note**: 
 >    To use  Cloud Custodian once again, run the following command:
->
 >    ```bash
 >    source custodian/bin/activate
 >    ```
@@ -308,9 +287,9 @@ Cloud Custodian is configured to manage cloud resources using policies. Custodia
 
 There are three main components to a policy:
 
-- resource:  the type of resource to run the policy against;
-- filters:  criteria to narrow down the set of resources;
-- actions:  directives to take on the filtered set of resources.
+- **resource**:  the type of resource to run the policy against;
+- **filters**:  criteria to narrow down the set of resources;
+- **actions**:  directives to take on the filtered set of resources.
 
 ### Explore Cloud Custodian
 
@@ -322,7 +301,7 @@ To obtain the information below, run the following commands:
 - To see the available resources for a specific cloud provider, run  custodian schema <cloud-provider>, for example: custodian schema gcp.
 - To see the available filters and actions for each resource, run  custodian schema <cloud-provider>.<resource>.
 
-> :information_source: **Note** <br/>
+> :information_source: **Note**: 
 >    Before running, policies, ensure that billing and all necessary APIs are enabled in GCP. 
 >
 >    <details>
@@ -384,7 +363,6 @@ To obtain the information below, run the following commands:
 >        sqladmin.googleapis.com
 >        servicenetworking.googleapis.com
 >    </details>
->
 
 To check the list of enabled APIs, execute the following command: 
 ```bash
@@ -411,15 +389,9 @@ If successful, you will see the output similar to the following on the command l
 
 You should also find a new policy directory with log and other files. The name of this directory will match the name of the policy you are using. The following files are stored in the directory:
 
-- custodian-run.log  – log file;
-- metadata.json  – information in JSON format about the scanning process and description of the rule itself;
-- resources.json  – description of resources in JSON format that does not comply with the rule.
-
-To apply all currently available GCP rules against your infrastructure resources, invoke the following command using run.py:
-
-```bash
-python run.py --base-dir<absolute-path-to-folder-with-policies>
-```
+- **custodian-run.log**  – log file;
+- **metadata.json**  – information in JSON format about the scanning process and description of the rule itself;
+- **resources.json**  – description of resources in JSON format that does not comply with the rule.
 
 ## Useful links
 

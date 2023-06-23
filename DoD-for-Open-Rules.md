@@ -1,15 +1,12 @@
-# DoD - for Rules
-
 \* DoD (Definition of Done)
 
 ---
 ## Table of Contents
-1. [Create Terraform script](#Create-Terraform-script)<br/>
-2. [Create static rule](#Create-static-rule)<br/>
-  2.1. [Reverse rules](#Reverse-rules)<br/>
-3. [Write Python test](#Write-Python-test)<br/>
-4. [:warning: Create a file with minimal permissions](#Create-a-file-with-minimal-permissions)<br/>
-5. [:warning: Update ticket](#Update-ticket)<br/>
+1. [Create Terraform script](#Create-Terraform-script)  
+2. [Create static rule](#Create-static-rule)  
+  2.1. [Reverse rules](#Reverse-rules)  
+3. [Write Python test](#Write-Python-test)  
+4. [Create a file with minimal permissions](#Create-a-file-with-minimal-permissions)  
 ---
 
 
@@ -29,7 +26,7 @@ You should add comments to scripts if some steps must be done manually, or if yo
 
 ## Create static rule
 
-Rules name convention - see [here](Rules-name-convention.md)
+Rules name convention - see [here](https://github.com/epam/ecc-gcp-rulepack/wiki/Rules-name-convention)
 
 A policy should have the following format:
 
@@ -48,11 +45,11 @@ policies:
 
 ```yaml  
 policies:
-  - name: ecc-aws-080-bucket_policy_allows_https_requests
-    resource: aws.s3-light
-    description: |
-      S3 Bucket Policy allows HTTP requests
-    filters:
+  - name: ecc-gcp-006-serviceaccount_key_rotation_90_days
+    description: |
+      User-managed/external keys for service accounts are not rotated every 90 days
+    resource: gcp.service-account-key
+    filters:
       ...
 ```
 </details>
@@ -61,37 +58,6 @@ policies:
 **Check that rule works.** Deploy <span style="color: green;">green</span> and <span style="color: red;">red</span> terraform infrastructure and run a rule.
 
 ### Reverse rules
-
-Choose your cloud to read:
-
-<details>
-<summary>AWS</summary>
-<br/>
-
-From time to time, we come across rules that do not require to return all resources that violate a rule, but return an AWS account that does not have **at least ONE resource** that satisfies all conditions in a rule.  
-These rules have _**resource**_ set to _**aws.account**_ and return 0 accounts for green infrastructure and a maximum of 1 for the red one. We use custom filters for this purpose.
-
-An example of such rule is:
-
-In this example, rule checks that at least ONE RDS Event subscription matches all checks, otherwise it returns 1 resource - an ID of an AWS account that doesn't have RDS event notifications subscription configured for database parameter group events.
-```bash
-policies:
-  - name: ecc-aws-303-rds_database_parameter_group_events_notification_exists
-    resource: aws.account
-    description: |
-      RDS event notifications subscription is not configured for database parameter group events
-    filters:
-      - type: rds-sns-subscription-filter
-        check_in: rds
-        key: SourceType=='db-parameter-group' && SourceIdsList==null && ( EventCategoriesList==null || EventCategoriesList.contains(@, 'configuration change')==\`true\`) && Enabled==\`true\`
-        value: true
-        op: eq
-```
-</details>
-  
-<details>
-<summary>GCP</summary>
-<br/>
 
 From time to time, we come across rules that do not require to return all resources that violate a rule, but return an GCP project that does not have at least ONE resource that satisfies all conditions in a rule.  
 These rules have _**resource**_ set to _**gcp.project**_ and return 0 projects for green infrastructure and a maximum of 1 for the red one. We use custom filters for this purpose.
@@ -113,68 +79,11 @@ policies:
             op: eq
             value: "protoPayload.methodName=\\"SetIamPolicy\\" AND protoPayload.serviceData.policyDelta.auditConfigDeltas:\*"
 ```
-</details>
-  
-<details>
-<summary>Azure</summary>
-<br/>
-
-From time to time, we come across rules that do not require to return all resources that violate a rule, but return an Azure Subscription that does not have at least ONE resource that satisfies all conditions in a rule.  
-These rules have _**resource**_ set to _**azure****_._subscription**_ and return 0 projects for green infrastructure and a maximum of 1 for the red one. We use custom filters for this purpose.
-
-An example of such rule is:
-
-In this example, rule returns subscription where Activity Log Alert with appropriate scope not configured
-```bash
-policies:
-  - name: ecc-azure-039-cis_log_create_policy
-    description: |
-      Subscription where Activity Log Alert does not exsist for Create Policy Assignment
-    resource: azure.subscription
-    filters:
-      - or:
-          - type: activity-log-alert
-            key: length(alerts[?location == 'Global' && condition.all_of[?(field == 'operationName' && equals == 'Microsoft.Authorization/policyAssignments/write' && containsAny == \`null\` )] && enabled == \`true\` && actions.action_groups[?contains(keys(@), 'action_group_id')]])
-            value: 0
-          - and:
-              - type: activity-log-alert
-                key: length(alerts[?location == 'Global' && condition.all_of[?(field == 'operationName' && equals == 'Microsoft.Authorization/policyAssignments/write' && containsAny == \`null\` )] && enabled == \`true\` && actions.action_groups[?contains(keys(@), 'action_group_id')]])
-                value: 1
-                op: gte
-              - not:
-                  - type: activity-log-alert
-                    key: alerts[].scopes[]
-                    value: ^\\/[a-z]{13}\\/[a-z0-9A-Z]{8}\\-[a-z0-9A-Z]{4}\\-[a-z0-9A-Z]{4}\\-[a-z0-9A-Z]{4}\\-[a-z0-9A-Z]{12}$
-                    op: regex
-```
-</details>
   
 ## Write Python test
 
-For AWS and GCP follow this guide - [Python unit tests (GCP and AWS)](Python-unit-tests.md)
-<!-- [Not implemented yet] For Azure follow this guide - [Python tests (Azure)](#) -->
+Follow this guide - [Python unit tests](https://github.com/epam/ecc-gcp-rulepack/wiki/Python-unit-tests)
 
-## Create a file with minimal permissions 
+## Create a file with minimal permissions
 
-Create a file with minimal permissions for running the rule.
-
-**AWS** – Update [iam/All-permissions.json](#) file, make sure there are no duplicates
-
-**Azure** – Update [custom RBAC files](#) if they do not contain required [provider operations](https://docs.microsoft.com/en-us/azure/role-based-access-control/resource-provider-operations)
-
-**GCP** – Update the terraform [iam_least_privilege files](#), if the minimum permissions for a new rule are absent in the terraform
-
-## Update ticket
-
-1. Add a comment to [ticket](#) in the following format:
-
-Static:  <Git link to the static rule>
-Terraform: <Git link to terraform folder>
-Tests: <Git link to Python tests folder>
-
-2\. Attach at least 4 screenshots in total:
-
-*   from the shell/IDE terminal - a proof that the Custodian rule worked and python test was passed;
-*   screenshot of <span style="color: green;">green</span> and <span style="color: red;">red</span> resources in a cloud provider console where the parameter that is checked in a rule can be seen.
-
-3\. Move it to "In Review".
+Update the terraform [iam_least_privilege files](https://github.com/epam/ecc-gcp-rulepack/iam/), if the minimum permissions for a new rule are absent in the terraform
