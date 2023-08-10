@@ -11,17 +11,17 @@ Preparation for Cloud Custodian installation and use will differ depending on th
 ---
 
 ## Table of Contents
-1. [Pre-requisites](#Pre-requisites)  
-  1.1. [Steps to be done to run Cloud Custodian from Google Cloud Shell](#Steps-to-be-done-to-run-Cloud-Custodian-from-Google-Cloud-Shell)  
-  1.2. [Steps to be done to run Cloud Custodian locally](#Steps-to-be-done-to-run-Cloud-Custodian-locally)  
-    1.2.1. [Install Python 3](#Install-Python-3)  
-    1.2.2. [Create a service account and generate a service account key](#Create-a-service-account-and-generate-a-service-account-key)  
-    1.2.3. [Export Project ID](#Export-Project-ID)  
-2. [Install Cloud Custodian](#Install-Cloud-Custodian)  
-3. [Scan a project](#Scan-a-project)  
-  3.1. [Explore Cloud Custodian](#Explore-Cloud-Custodian)  
-  3.2. [Run a policy](#Run-a-policy)  
-4. [Useful links](#Useful-links)  
+1. [Pre-requisites](#pre-requisites)  
+  1.1. [Steps to be done to run Cloud Custodian from Google Cloud Shell](#steps-to-be-done-to-run-cloud-custodian-from-google-cloud-shell)  
+  1.2. [Steps to be done to run Cloud Custodian locally](#steps-to-be-done-to-run-cloud-custodian-locally)  
+    1.2.1. [Install Python 3](#install-python-3)  
+    1.2.2. [Create a service account and generate a service account key](#create-a-service-account-and-generate-a-service-account-key)  
+    1.2.3. [Export Project ID](#export-project-id)  
+2. [Install Cloud Custodian](#install-cloud-custodian)  
+3. [Scan a project](#scan-a-project)  
+  3.1. [Explore Cloud Custodian](#explore-cloud-custodian)  
+  3.2. [Run a policy](#run-a-policy)  
+4. [Useful links](#useful-links)  
 
 ---
 
@@ -397,6 +397,7 @@ You should also find a new policy directory with log and other files. The name o
 
 Check the resources below to find more information about Cloud Custodian, GCP, and the rules:
 
-* Official Cloud Custodian documentation: https://cloudcustodian.io/;
-* You can use the git repository for Cloud Custodian installation: https://github.com/cloud-custodian/cloud-custodian.git;
-* Policies for analyzing GCP using Custodian: https://github.com/epam/ecc-gcp-rulepack.git.
+* Official Cloud Custodian documentation: https://cloudcustodian.io/; 
+* You can use the git repository for Cloud Custodian installation: https://github.com/cloud-custodian/cloud-custodian.git; 
+* Policies for analyzing GCP using Custodian: https://github.com/epam/ecc-gcp-rulepack.git; 
+* What is Cloud Custodian?: https://www.youtube.com/watch?v=bGtQiGQOkHs.
